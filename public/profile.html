@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Cloud Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --error: #dc2626;
+      --success: #16a34a;
+      --danger-bg: #fef2f2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+      padding: 0 28px; height: 64px; box-shadow: 0 1px 0 var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .navbar .brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+    .user-area { display: flex; align-items: center; gap: 12px; }
+    .profile-btn { color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 10px; border-radius: 9px; }
+    .profile-btn:hover { background: var(--primary-soft); }
+    .logout-btn {
+      background: none; border: 1px solid var(--border); color: var(--error);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600;
+      font-size: 13px; font-family: inherit; transition: all 0.2s;
+    }
+    .logout-btn:hover { background: var(--danger-bg); border-color: #fecaca; }
+
+    .page-wrap { display: flex; justify-content: center; padding: 32px 20px 48px; }
+    .container { width: 100%; max-width: 560px; }
+
+    .profile-card {
+      background: #fff; border-radius: 20px; padding: 34px 32px;
+      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px; animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .profile-header { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .avatar-lg {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+    .profile-header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .profile-header .email { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
+    .member-since { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+    .section-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 22px 0 14px; display: flex; align-items: center; gap: 8px; }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 11px;
+      font-size: 14px; font-family: inherit; outline: none;
+      background: #fafbfc; color: var(--text); transition: all 0.2s;
+    }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10); background: #fff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none; border-radius: 10px; padding: 11px 18px;
+      font-size: 14px; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.2s; width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--error); border: 1px solid #fecaca; }
+    .btn-danger-soft:hover { background: #fee2e2; }
+    .btn-back { background: #fff; color: var(--text); border: 1.5px solid var(--border); margin-bottom: 18px; }
+    .btn-back:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .btn .spinner {
+      width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; display: none; }
+    .alert.error { background: var(--danger-bg); color: var(--error); border: 1px solid #fecaca; }
+    .alert.success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .alert.visible { display: block; }
+
+    .danger-note { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .row-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .row-actions .btn { flex: 1; }
+
+    @media (max-width: 560px) {
+      .navbar { padding: 0 16px; }
+      .profile-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand" style="text-decoration:none; color:inherit;">
+      <div class="brand-logo">☁️</div>
+      <span>Cloud Drive</span>
+    </a>
+    <div class="user-area">
+      <a href="/" class="profile-btn">📁 My Files</a>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <button class="btn btn-back" onclick="window.location.href='/'">← Back to Files</button>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar-lg" id="avatar">U</div>
+          <div>
+            <h1 id="profileName">—</h1>
+            <div class="email" id="profileEmail">—</div>
+            <div class="member-since" id="memberSince">Member since: —</div>
+          </div>
+        </div>
+        <div class="alert" id="alert"></div>
+
+        <div class="section-title">🛡️ Change Password</div>
+        <form id="passwordForm" novalidate>
+          <div class="field">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" placeholder="Enter current password" autocomplete="current-password">
+          </div>
+          <div class="field">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="changePwBtn">Update Password</button>
+        </form>
+
+        <div class="section-title" style="color: var(--error);">⚠️ Danger Zone</div>
+        <div class="danger-note">Deleting your account permanently removes your account and all your uploaded files. This cannot be undone.</div>
+        <button class="btn btn-danger-soft" onclick="deleteAccount()">Delete My Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getToken() {
+      return localStorage.getItem('token') || sessionStorage.getItem('token');
+    }
+
+    function authHeaders(json = true) {
+      const headers = {};
+      if (json) headers['Content-Type'] = 'application/json';
+      headers['Authorization'] = 'Bearer ' + getToken();
+      return headers;
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      sessionStorage.removeItem('token');
+      window.location.href = '/login.html';
+    }
+
+    function showAlert(message, type) {
+      const el = document.getElementById('alert');
+      el.textContent = message;
+      el.className = 'alert ' + type + ' visible';
+      setTimeout(() => { el.className = 'alert'; }, 4000);
+    }
+
+    function switchLoading(btn, loading, label) {
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? '<span class="spinner"></span> ' + label
+        : label;
+    }
+
+    async function loadProfile() {
+      const res = await fetch('/api/auth/me', { headers: authHeaders() });
+      if (res.status === 401) { logout(); return; }
+      if (!res.ok) return;
+
+      const { user } = await res.json();
+
+      const initials = user.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('avatar').textContent = initials;
+      document.getElementById('profileName').textContent = user.name;
+      document.getElementById('profileEmail').textContent = user.email;
+
+      // Member since is not stored in JWT; store after registration if available
+      const saved = JSON.parse(localStorage.getItem('user') || '{}');
+      const date = saved.createdAt ? new Date(saved.createdAt) : null;
+      if (date && !isNaN(date)) {
+        document.getElementById('memberSince').textContent = 'Member since: ' + date.toLocaleDateString(undefined, { year: 'numeric', month: 'long' });
+      }
+      localStorage.setItem('user', JSON.stringify(user));
+    }
+
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById('currentPassword').value.trim();
+      const newPassword = document.getElementById('newPassword').value.trim();
+
+      if (!currentPassword || !newPassword) {
+        return showAlert('Please fill in both password fields.', 'error');
+      }
+      if (newPassword.length < 6) {
+        return showAlert('New password must be at least 6 characters.', 'error');
+      }
+
+      const btn = document.getElementById('changePwBtn');
+      switchLoading(btn, true, 'Updating...');
+
+      try {
+        const res = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showAlert(data.error || 'Failed to update password', 'error');
+        } else {
+          showAlert('Password updated successfully!', 'success');
+          document.getElementById('passwordForm').reset();
+        }
+      } catch (err) {
+        showAlert('Unable to reach server.', 'error');
+      }
+
+      switchLoading(btn, false, 'Update Password');
+    });
+
+    async function deleteAccount() {
+      const ok = confirm('ARE YOU SURE? This will permanently delete your account AND all your files. This cannot be undone. Continue?');
+      if (!ok) return;
+
+      const btn = document.querySelector('.btn-danger-soft');
+      switchLoading(btn, true, 'Deleting account...');
+
+      try {
+        const res = await fetch('/api/auth/account', {
+          method: 'DELETE',
+          headers: authHeaders()
+        });
+        if (res.ok) {
+          alert('Account deleted. Goodbye!');
+          logout();
+        } else {
+          const data = await res.json();
+          showAlert(data.error || 'Failed to delete account', 'error');
+          switchLoading(btn, false, 'Delete My Account');
+        }
+      } catch (err) {
+        showAlert('Unable to reach server.', 'error');
+        switchLoading(btn, false, 'Delete My Account');
+      }
+    }
+
+    window.onload = function () {
+      if (!getToken()) {
+        window.location.href = '/login.html';
+        return;
+      }
+      loadProfile();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Cloud Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --error: #dc2626;
+      --success: #16a34a;
+      --bg: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(0,0,0,0.06);
+      padding: 40px 36px;
+      animation: fadeUp 0.45s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px 12px 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      background: #fafbfc;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+      background: #fff;
+    }
+
+    .input-group .icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .field input.error {
+      border-color: var(--error);
+    }
+
+    .field-error {
+      color: var(--error);
+      font-size: 12px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .check-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .alert.error { background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+    .alert.success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .alert.visible { display: block; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 20px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .switch {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .switch a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .switch a:hover { text-decoration: underline; }
+
+    .hidden { display: none; }
+
+    .name-row { display: none; }
+    .name-row.visible { display: block; }
+
+    .form-title small {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">☁️</div>
+      <span class="brand-name">Cloud Drive</span>
+    </div>
+
+    <div class="form-title" id="formTitle">
+      <h1>Welcome back</h1>
+      <small>Sign in to access your cloud drive</small>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <form id="authForm" novalidate>
+      <div class="field name-row" id="nameField">
+        <label for="name">Full Name</label>
+        <div class="input-group">
+          <span class="icon">👤</span>
+          <input type="text" id="name" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="field-error" id="nameError">Please enter your name</div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="input-group">
+          <span class="icon">✉️</span>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field-error" id="emailError">Please enter a valid email</div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <span class="icon">🔒</span>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="check-password" id="togglePw" aria-label="Show password">👁️</button>
+        </div>
+        <div class="field-error" id="passwordError">Password must be at least 6 characters</div>
+      </div>
+
+      <div class="field-row">
+        <label class="remember">
+          <input type="checkbox" id="remember"> Remember me
+        </label>
+        <a href="#" class="switch" id="forgotLink" style="display:none;"></a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">Sign In</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="switch" id="switchText">
+      Don't have an account? <a id="switchLink">Create one</a>
+    </div>
+  </div>
+
+  <script>
+    const API = '/api/auth';
+    let isRegister = false;
+    let initialEmail = null;
+
+    // Pre-fill email passed from logged-out page if available
+    const params = new URLSearchParams(window.location.search);
+    initialEmail = params.get('email');
+
+    const formTitle = document.getElementById('formTitle');
+    const alertEl = document.getElementById('alert');
+    const submitBtn = document.getElementById('submitBtn');
+    const switchLink = document.getElementById('switchLink');
+    const nameField = document.getElementById('nameField');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const nameInput = document.getElementById('name');
+    const togglePw = document.getElementById('togglePw');
+
+    if (initialEmail) emailInput.value = initialEmail;
+
+    function setMode(register) {
+      isRegister = register;
+      nameField.classList.toggle('visible', register);
+      formTitle.innerHTML = register
+        ? '<h1>Create account</h1><small>Join Cloud Drive and sync your files securely</small>'
+        : '<h1>Welcome back</h1><small>Sign in to access your cloud drive</small>';
+      submitBtn.textContent = register ? 'Create Account' : 'Sign In';
+      switchLink.textContent = register ? 'Sign in instead' : 'Create one';
+      document.title = (register ? 'Create Account' : 'Sign In') + ' - Cloud Drive';
+      hideAlert();
+      clearErrors();
+    }
+
+    switchLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      setMode(!isRegister);
+    });
+
+    // Show / hide password
+    togglePw.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      togglePw.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    function showAlert(msg, type) {
+      alertEl.textContent = msg;
+      alertEl.className = 'alert ' + type + ' visible';
+    }
+    function hideAlert() {
+      alertEl.className = 'alert';
+      alertEl.textContent = '';
+    }
+    function clearErrors() {
+      document.querySelectorAll('.field-error').forEach((el) => el.classList.remove('visible'));
+      document.querySelectorAll('.input-group input').forEach((el) => el.classList.remove('error'));
+    }
+
+    function setError(id, el) {
+      document.getElementById(id).classList.add('visible');
+      el.classList.add('error');
+    }
+
+    function validate() {
+      let valid = true;
+      clearErrors();
+
+      if (isRegister && !nameInput.value.trim()) {
+        setError('nameError', nameInput);
+        valid = false;
+      }
+      if (!emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+        setError('emailError', emailInput);
+        valid = false;
+      }
+      if (passwordInput.value.length < 6) {
+        setError('passwordError', passwordInput);
+        valid = false;
+      }
+      return valid;
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const payload = { email: emailInput.value.trim(), password: passwordInput.value };
+      if (isRegister) payload.name = nameInput.value.trim();
+
+      const endpoint = isRegister ? '/register' : '/login';
+      const submitText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = isRegister ? 'Creating account...' : 'Signing in...';
+      hideAlert();
+
+      try {
+        const res = await fetch(API + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showAlert(data.error || 'Something went wrong', 'error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitText;
+          return;
+        }
+
+        // Store token
+        if (document.getElementById('remember').checked) {
+          localStorage.setItem('token', data.token);
+        } else {
+          sessionStorage.setItem('token', data.token);
+        }
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        showAlert(isRegister ? 'Account created! Redirecting...' : 'Signed in! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 600);
+      } catch (err) {
+        showAlert('Unable to reach server. Please try again.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitText;
+      }
+    });
+  </script>
+</body>
+</html>

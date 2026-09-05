@@ -1,0 +1,16 @@
+[
+  {
+    "id": "mtobqs3430st4b",
+    "name": "Abhay",
+    "email": "abhay@gmail.com",
+    "password": "$2a$10$lsb63w7CxF4R53IO99z3TexeQm5i2aPJWuR1d3LdPdI7k5r53HsnO",
+    "createdAt": "2026-09-05T11:53:31.312Z"
+  },
+  {
+    "id": "mtod9oukh1nqeq",
+    "name": "shahiba khan",
+    "email": "shahiba422@gmail.com",
+    "password": "$2a$10$DypCUkeKeygsC.Hxh/1u7e0.IcRHV9lTab68lyRTP9DFhLFhr8M.6",
+    "createdAt": "2026-09-05T12:36:13.196Z"
+  }
+]
